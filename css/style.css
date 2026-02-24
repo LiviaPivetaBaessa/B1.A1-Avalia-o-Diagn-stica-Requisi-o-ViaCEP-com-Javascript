@@ -1,139 +1,151 @@
-/* Importando uma fonte fofa e moderna */
-@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&display=swap');
+/* Importando fontes temáticas */
+@import url('https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Special+Elite&family=Courier+Prime:wght@700&display=swap');
 
-:root {
-    --snoopy-white: #ffffff;
-    --snoopy-black: #2d3436;
-    --snoopy-red: #ff4757; /* Cor da casinha */
-    --woodstock-yellow: #feca57; /* Amarelo do Woodstock */
-    --bg-soft: #f1f2f6;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 body {
-    background-color: var(--bg-soft);
-    font-family: 'Fredoka', sans-serif;
+    /* Fundo Rosa Choque clássico do filme */
+    background-color: #ff0084;
+    background-image: url('https://www.transparenttextures.com/patterns/paper-fibers.png'); /* Textura de papel */
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh;
-    margin: 0;
-    /* Padrão sutil de "zigue-zague" estilo Charlie Brown no fundo */
-    background-image: linear-gradient(135deg, #e5e5f7 25%, transparent 25%), 
-                      linear-gradient(225deg, #e5e5f7 25%, transparent 25%), 
-                      linear-gradient(45deg, #e5e5f7 25%, transparent 25%), 
-                      linear-gradient(315deg, #e5e5f7 25%, #f1f2f6 25%);
-    background-position: 10px 0, 10px 0, 0 0, 0 0;
-    background-size: 20px 20px;
-    background-repeat: repeat;
+    min-height: 100vh;
+    font-family: 'Special Elite', cursor;
+    overflow-x: hidden;
 }
 
+/* Efeito de moldura do Livro */
 .container {
-    background-color: var(--snoopy-white);
-    padding: 2rem;
-    border-radius: 30px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-    width: 100%;
-    max-width: 400px;
-    text-align: center;
-    border: 4px solid var(--snoopy-black);
+    background-color: #fdfdfd;
+    width: 90%;
+    max-width: 500px;
+    padding: 40px;
+    border: 2px solid #000;
+    box-shadow: 15px 15px 0px #000;
     position: relative;
+    transform: rotate(-1deg); /* Leve inclinação para parecer um caderno real */
 }
 
-/* Um detalhe fofo: as orelhinhas do Snoopy no topo do card */
-.container::before, .container::after {
-    content: '';
-    position: absolute;
-    top: -20px;
-    width: 40px;
-    height: 60px;
-    background: var(--snoopy-black);
-    border-radius: 50%;
-    z-index: -1;
-}
-.container::before { left: 40px; transform: rotate(-20deg); }
-.container::after { right: 40px; transform: rotate(20deg); }
-
+/* Título estilo Recorte de Revista (Ransom Note) */
 h1 {
-    color: var(--snoopy-black);
-    font-size: 1.8rem;
-    margin-bottom: 1.5rem;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-}
-
-/* Ícone de "patinha" ou Snoopy usando emoji */
-h1::before {
-    content: '🐾';
+    font-family: 'Permanent Marker', cursive;
+    text-align: center;
+    color: #000;
     font-size: 2.5rem;
+    margin-bottom: 30px;
+    text-transform: uppercase;
 }
 
-input {
-    width: 80%;
-    padding: 12px 20px;
-    border: 3px solid var(--snoopy-black);
-    border-radius: 15px;
-    font-family: 'Fredoka', sans-serif;
+h1::after {
+    content: "BURN BOOK";
+    display: block;
     font-size: 1rem;
+    color: #ff0084;
+    margin-top: -10px;
+    text-decoration: underline;
+}
+
+/* Input estilo máquina de escrever */
+#cep {
+    width: 100%;
+    padding: 15px;
+    border: 3px solid #000;
+    background: #fff;
+    font-family: 'Special Elite', cursive;
+    font-size: 1.2rem;
     outline: none;
-    transition: all 0.3s;
-    margin-bottom: 10px;
+    margin-bottom: 20px;
 }
 
-input:focus {
-    border-color: var(--woodstock-yellow);
-    box-shadow: 0 0 10px rgba(254, 202, 87, 0.3);
-}
-
+/* Botão estilo Etiqueta/Fita adesiva */
 button {
-    background-color: var(--snoopy-red);
-    color: white;
-    border: 3px solid var(--snoopy-black);
-    padding: 10px 25px;
-    border-radius: 15px;
-    font-family: 'Fredoka', sans-serif;
-    font-weight: 700;
-    font-size: 1.1rem;
+    width: 100%;
+    padding: 15px;
+    background: #000;
+    color: #fff;
+    border: none;
+    font-family: 'Permanent Marker', cursive;
+    font-size: 1.5rem;
     cursor: pointer;
-    transition: transform 0.2s, background-color 0.2s;
-    box-shadow: 4px 4px 0px var(--snoopy-black);
+    transition: 0.3s;
+    text-transform: uppercase;
+    box-shadow: 5px 5px 0px #ff0084;
 }
 
 button:hover {
-    background-color: #ff6b81;
     transform: translate(-2px, -2px);
-    box-shadow: 6px 6px 0px var(--snoopy-black);
+    box-shadow: 8px 8px 0px #ff0084;
+    background: #333;
 }
 
-button:active {
-    transform: translate(2px, 2px);
-    box-shadow: 0px 0px 0px var(--snoopy-black);
-}
-
+/* Área de Resultado estilo "Fofoca/Segredo" */
 #resultado {
-    margin-top: 20px;
-    text-align: left;
-    background-color: #fff9e6; /* Fundo amarelinho Woodstock */
-    padding: 15px;
-    border-radius: 15px;
-    border: 2px dashed var(--woodstock-yellow);
-    min-height: 50px;
+    margin-top: 30px;
+    padding: 20px;
+    border: 2px dashed #ff0084;
+    background: #fffafa;
+    position: relative;
+}
+
+/* Ícone de Beijo (Marca de Batom) */
+#resultado::before {
+    content: "";
+    position: absolute;
+    top: -20px;
+    right: -20px;
+    width: 60px;
+    height: 60px;
+    background-image: url('https://pngimg.com/uploads/lipstick_footprint/lipstick_footprint_PNG32.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    transform: rotate(15deg);
+    opacity: 0.8;
 }
 
 #resultado p {
-    margin: 8px 0;
-    color: var(--snoopy-black);
-    font-size: 0.95rem;
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+    color: #000;
+    border-bottom: 1px dotted #ccc;
 }
 
 #resultado strong {
-    color: var(--snoopy-red);
+    color: #ff0084;
+    font-family: 'Courier Prime', monospace;
+    text-transform: uppercase;
 }
 
-/* Estilo para erro */
-#resultado p[style*="color: red"] {
-    color: var(--snoopy-red) !important;
+/* Erro estilo aviso agressivo */
+#resultado p[style*="color: red;"] {
+    background: #000;
+    color: #fff !important;
+    padding: 10px;
     font-weight: bold;
     text-align: center;
+}
+
+/* Decorações extras (Fitas adesivas nas quinas) */
+.container::before {
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: -20px;
+    width: 100px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.5);
+    transform: rotate(-30deg);
+    border: 1px solid rgba(0,0,0,0.1);
+}
+
+/* Ajuste Mobile */
+@media (max-width: 480px) {
+    .container {
+        padding: 20px;
+        transform: rotate(0deg);
+    }
 }
